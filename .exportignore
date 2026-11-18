@@ -1,0 +1,12 @@
+# NiurenBoxcode 应用导出忽略文件
+# 导出安装包时,以下文件/目录将被排除
+
+.git/
+.gitignore
+Console/
+Tests/
+doc/
+*.md
+node_modules/
+.env
+.env.*

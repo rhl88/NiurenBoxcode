@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"
+     role="img" aria-labelledby="bcTitle bcDesc">
+  <title id="bcTitle">盒码</title>
+  <desc id="bcDesc">盒码 · 全平台软件分发系统：开启的盒中升起代码符号，四周软件包向外飞散，
+寓意软件成品与源码的免费、纯净、全平台分发。</desc>
+
+  <defs>
+    <linearGradient id="bcBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6E8BFF"/>
+      <stop offset="0.52" stop-color="#3E5AE6"/>
+      <stop offset="1" stop-color="#1B2568"/>
+    </linearGradient>
+
+    <linearGradient id="bcGloss" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="bcFloor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0A1140" stop-opacity="0.45"/>
+      <stop offset="0.62" stop-color="#0A1140" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#0A1140" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bcTop" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CBD8FF"/>
+    </linearGradient>
+
+    <linearGradient id="bcLeft" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#FAFCFF"/>
+      <stop offset="1" stop-color="#C4D1F8"/>
+    </linearGradient>
+
+    <linearGradient id="bcRight" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#B9C7F5"/>
+      <stop offset="1" stop-color="#7F95E4"/>
+    </linearGradient>
+
+    <linearGradient id="bcCavity" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#0D1852"/>
+      <stop offset="1" stop-color="#2B3DA0"/>
+    </linearGradient>
+
+    <radialGradient id="bcCavityGlow" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#93B8FF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#93B8FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bcBadge" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D5E0FF"/>
+    </linearGradient>
+
+    <linearGradient id="bcBadgeGloss" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bcCode" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22318A"/>
+      <stop offset="1" stop-color="#4C63E0"/>
+    </linearGradient>
+
+    <radialGradient id="bcBadgeShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0A1140" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#0A1140" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="bcClip">
+      <rect width="120" height="120" rx="27"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#bcClip)">
+    <rect width="120" height="120" fill="url(#bcBg)"/>
+
+    <circle cx="60" cy="58" r="46" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"
+            stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1.2 4.8"/>
+
+    <rect width="120" height="120" fill="url(#bcGloss)"/>
+
+    <ellipse cx="60" cy="105" rx="34" ry="7" fill="url(#bcFloor)"/>
+
+    <g stroke-linejoin="round">
+      <path d="M33,63 L60,78.5 L60,103.5 L33,88 Z"
+            fill="url(#bcLeft)" stroke="url(#bcLeft)" stroke-width="1.6"/>
+      <path d="M87,63 L60,78.5 L60,103.5 L87,88 Z"
+            fill="url(#bcRight)" stroke="url(#bcRight)" stroke-width="1.6"/>
+      <path d="M60,47.5 L87,63 L60,78.5 L33,63 Z"
+            fill="url(#bcTop)" stroke="url(#bcTop)" stroke-width="1.6"/>
+      <path d="M60,51.53 L79.98,63 L60,74.47 L40.02,63 Z" fill="url(#bcCavity)"/>
+      <path d="M60,51.53 L79.98,63 L60,74.47 L40.02,63 Z" fill="url(#bcCavityGlow)"/>
+    </g>
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M33,63 L60,47.5 L87,63" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.9"/>
+      <path d="M40.02,63 L60,51.53 L79.98,63" stroke="#0A1140" stroke-opacity="0.3" stroke-width="0.8"/>
+      <path d="M60,78.5 L60,103.5" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="0.9"/>
+      <path d="M33,88 L60,103.5 L87,88" stroke="#4A5FB8" stroke-opacity="0.28" stroke-width="0.9"/>
+    </g>
+
+    <ellipse cx="60" cy="57" rx="19" ry="5.5" fill="url(#bcBadgeShadow)"/>
+
+    <g>
+      <path d="M30,36.7 L35.6,40 L30,43.3 L24.4,40 Z" fill="#2FC9B0"/>
+      <path d="M24.4,40 L30,36.7 L35.6,40 Z" fill="#FFFFFF" fill-opacity="0.4"/>
+      <path d="M90,32.7 L95.6,36 L90,39.3 L84.4,36 Z" fill="#8B6CF6"/>
+      <path d="M84.4,36 L90,32.7 L95.6,36 Z" fill="#FFFFFF" fill-opacity="0.35"/>
+      <path d="M18.5,54 L21.9,56 L18.5,58 L15.1,56 Z" fill="#7FB2FF" fill-opacity="0.85"/>
+      <path d="M101.5,50 L104.9,52 L101.5,54 L98.1,52 Z" fill="#7FB2FF" fill-opacity="0.7"/>
+    </g>
+
+    <g>
+      <rect x="41.5" y="12.5" width="37" height="37" rx="11" fill="url(#bcBadge)"/>
+      <rect x="41.5" y="12.5" width="37" height="37" rx="11" fill="url(#bcBadgeGloss)"/>
+      <rect x="42" y="13" width="36" height="36" rx="10.5"
+            fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+      <path d="M54.3,30.3 L49,34.5 L54.3,38.7 M65.7,30.3 L71,34.5 L65.7,38.7 M62,27.8 L58,41.2"
+            fill="none" stroke="url(#bcCode)" stroke-width="3.4"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="26.4"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+  </g>
+</svg>

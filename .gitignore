@@ -1,0 +1,5 @@
+Tests/
+doc/
+*.md
+node_modules/
+.env*

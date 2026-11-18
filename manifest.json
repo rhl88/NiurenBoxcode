@@ -1,0 +1,349 @@
+{
+    "id": "niuren.boxcode",
+    "name": "盒码",
+    "description": "全平台软件分发系统，支持PC端、移动端、Web类等全平台软件成品与源码的收录、分类、搜索与下载，提供开发者入驻、版本管理、审核机制等完整功能",
+    "version": "1.0.0",
+    "author": "Niuren",
+    "icon": "fa fa-cubes",
+    "require": {
+        "php": ">=8.3",
+        "cmspro": ">=5.0.0"
+    },
+    "dependencies": {
+        "app_ids": [],
+        "versions": {}
+    },
+    "providers": ["ServiceProvider"],
+    "install": "Install",
+    "menus": [
+        {
+            "title": "盒码管理",
+            "icon": "fa fa-cubes",
+            "code": "admin_niuren_boxcode",
+            "order": 50,
+            "children": [
+                {
+                    "title": "软件管理",
+                    "icon": "fa fa-list-alt",
+                    "path": "/admin/niuren/boxcode/software",
+                    "code": "admin_niuren_boxcode_software",
+                    "order": 1
+                },
+                {
+                    "title": "分类管理",
+                    "icon": "fa fa-folder",
+                    "path": "/admin/niuren/boxcode/category",
+                    "code": "admin_niuren_boxcode_category",
+                    "order": 2
+                },
+                {
+                    "title": "开发者管理",
+                    "icon": "fa fa-user-circle",
+                    "path": "/admin/niuren/boxcode/developer",
+                    "code": "admin_niuren_boxcode_developer",
+                    "order": 3
+                },
+                {
+                    "title": "举报管理",
+                    "icon": "fa fa-exclamation-triangle",
+                    "path": "/admin/niuren/boxcode/report",
+                    "code": "admin_niuren_boxcode_report",
+                    "order": 4
+                },
+                {
+                    "title": "友链管理",
+                    "icon": "fa fa-link",
+                    "path": "/admin/niuren/boxcode/friend-link",
+                    "code": "admin_niuren_boxcode_friend_link",
+                    "order": 5
+                },
+                {
+                    "title": "盒码设置",
+                    "icon": "fa fa-cog",
+                    "path": "/admin/niuren/boxcode/settings",
+                    "code": "admin_niuren_boxcode_settings",
+                    "order": 6
+                }
+            ]
+        }
+    ],
+    "config_groups": [
+        {
+            "name": "access_settings",
+            "title": "访问设置",
+            "items": [
+                {
+                    "name": "access_mode",
+                    "title": "访问模式",
+                    "type": "select",
+                    "value": "path",
+                    "options": [
+                        {"label": "路径前缀", "value": "path"},
+                        {"label": "子域名绑定", "value": "domain"}
+                    ],
+                    "tips": "盒码以路径前缀或子域名模式部署，不占用站点根路径；默认路径前缀 niuren/boxcode，可切换为子域名绑定"
+                },
+                {
+                    "name": "access_domain",
+                    "title": "绑定域名",
+                    "type": "text",
+                    "value": "",
+                    "tips": "子域名模式下绑定的域名，多个用英文逗号分隔"
+                },
+                {
+                    "name": "access_path",
+                    "title": "路径前缀",
+                    "type": "text",
+                    "value": "niuren/boxcode",
+                    "tips": "路径前缀模式下的访问前缀，如 niuren/boxcode"
+                }
+            ]
+        },
+        {
+            "name": "basic",
+            "title": "基础设置",
+            "items": [
+                {
+                    "name": "site_name",
+                    "title": "站点名称",
+                    "type": "text",
+                    "value": "盒码",
+                    "tips": "前台展示的站点名称"
+                },
+                {
+                    "name": "site_slogan",
+                    "title": "站点标语",
+                    "type": "text",
+                    "value": "全平台软件分发平台",
+                    "tips": "前台展示的站点标语"
+                },
+                {
+                    "name": "site_description",
+                    "title": "站点描述",
+                    "type": "textarea",
+                    "value": "盒码是全平台软件分发平台，提供Windows、Mac、Linux、Android、iOS等平台的软件成品与源码免费下载",
+                    "tips": "SEO Meta Description"
+                },
+                {
+                    "name": "enable_source_code",
+                    "title": "启用源码分发",
+                    "type": "switch",
+                    "value": "1",
+                    "tips": "是否启用源码分发功能"
+                },
+                {
+                    "name": "software_audit_mode",
+                    "title": "软件审核模式",
+                    "type": "select",
+                    "value": "manual",
+                    "options": [
+                        {"label": "人工审核", "value": "manual"},
+                        {"label": "先发后审", "value": "post"},
+                        {"label": "免审直发", "value": "auto"}
+                    ],
+                    "tips": "软件上架的审核模式"
+                },
+                {
+                    "name": "old_version_keep",
+                    "title": "旧版本保留数量",
+                    "type": "number",
+                    "value": "10",
+                    "tips": "保留最近N个版本可供下载，超出仅保留记录"
+                }
+            ]
+        },
+        {
+            "name": "upload",
+            "title": "上传设置",
+            "items": [
+                {
+                    "name": "max_file_size",
+                    "title": "最大文件大小(MB)",
+                    "type": "number",
+                    "value": "500",
+                    "tips": "单个文件上传的最大大小限制（MB）"
+                },
+                {
+                    "name": "allowed_extensions",
+                    "title": "允许的文件扩展名",
+                    "type": "text",
+                    "value": "zip,tar.gz,7z,apk,ipa,exe,msi,dmg,deb,rpm",
+                    "tips": "逗号分隔的允许上传文件扩展名"
+                },
+                {
+                    "name": "download_link_expire",
+                    "title": "下载链接有效期(分钟)",
+                    "type": "number",
+                    "value": "30",
+                    "tips": "临时签名下载链接的有效期"
+                },
+                {
+                    "name": "download_rate_limit_enabled",
+                    "title": "启用下载频率限制",
+                    "type": "switch",
+                    "value": "1",
+                    "tips": "是否限制单IP的下载频率，防止恶意刷量"
+                },
+                {
+                    "name": "download_rate_limit_per_minute",
+                    "title": "每分钟下载上限",
+                    "type": "number",
+                    "value": "10",
+                    "tips": "单IP每分钟最大下载次数"
+                },
+                {
+                    "name": "download_rate_limit_per_hour",
+                    "title": "每小时下载上限",
+                    "type": "number",
+                    "value": "60",
+                    "tips": "单IP每小时最大下载次数"
+                },
+                {
+                    "name": "upload_dir_software",
+                    "title": "图标/截图上传目录",
+                    "type": "text",
+                    "value": "niuren.boxcode/software",
+                    "tips": "软件图标与截图的上传子目录（相对路径）"
+                },
+                {
+                    "name": "upload_dir_files",
+                    "title": "软件文件上传目录",
+                    "type": "text",
+                    "value": "niuren.boxcode/files",
+                    "tips": "软件安装包/源码文件的上传子目录（相对路径）"
+                }
+            ]
+        },
+        {
+            "name": "seo",
+            "title": "SEO设置",
+            "items": [
+                {
+                    "name": "seo_title_format",
+                    "title": "Title格式",
+                    "type": "text",
+                    "value": "{软件名称} {版本号} 下载 - {适配平台} - 盒码",
+                    "tips": "软件详情页Title标签格式，支持变量：{软件名称}、{版本号}、{适配平台}"
+                },
+                {
+                    "name": "enable_sitemap",
+                    "title": "启用Sitemap",
+                    "type": "switch",
+                    "value": "1",
+                    "tips": "是否自动生成XML Sitemap"
+                },
+                {
+                    "name": "enable_canonical",
+                    "title": "启用Canonical",
+                    "type": "switch",
+                    "value": "1",
+                    "tips": "是否为页面添加Canonical标签"
+                }
+            ]
+        },
+        {
+            "name": "security",
+            "title": "安全扫描设置",
+            "items": [
+                {
+                    "name": "virustotal_api_key",
+                    "title": "VirusTotal API Key",
+                    "type": "text",
+                    "value": "",
+                    "tips": "留空则不启用 VirusTotal 云端病毒扫描"
+                },
+                {
+                    "name": "clamav_socket",
+                    "title": "ClamAV Socket路径",
+                    "type": "text",
+                    "value": "",
+                    "tips": "ClamAV Unix Socket 路径，留空则不通过 Socket 方式连接"
+                },
+                {
+                    "name": "clamav_host",
+                    "title": "ClamAV主机",
+                    "type": "text",
+                    "value": "",
+                    "tips": "ClamAV TCP 主机，与 Socket 均留空则不启用 ClamAV 扫描"
+                },
+                {
+                    "name": "clamav_port",
+                    "title": "ClamAV端口",
+                    "type": "number",
+                    "value": "3310",
+                    "tips": "ClamAV TCP 端口"
+                }
+            ]
+        },
+        {
+            "name": "pagination",
+            "title": "分页设置",
+            "items": [
+                {
+                    "name": "admin_page_size",
+                    "title": "后台每页条数",
+                    "type": "number",
+                    "value": "20",
+                    "tips": "后台列表每页显示条数"
+                },
+                {
+                    "name": "home_page_size",
+                    "title": "前台每页条数",
+                    "type": "number",
+                    "value": "12",
+                    "tips": "前台列表每页显示条数"
+                }
+            ]
+        }
+    ],
+    "permissions": [
+        {
+            "code": "niuren.boxcode.manage",
+            "name": "盒码应用管理"
+        },
+        {
+            "code": "niuren.boxcode.software.manage",
+            "name": "软件管理"
+        },
+        {
+            "code": "niuren.boxcode.software.audit",
+            "name": "软件审核"
+        },
+        {
+            "code": "niuren.boxcode.category.manage",
+            "name": "分类管理"
+        },
+        {
+            "code": "niuren.boxcode.developer.manage",
+            "name": "开发者管理"
+        },
+        {
+            "code": "niuren.boxcode.report.manage",
+            "name": "举报管理"
+        },
+        {
+            "code": "niuren.boxcode.friendlink.manage",
+            "name": "友链管理"
+        }
+    ],
+    "home_routes": {
+        "/": "首页",
+        "/pc": "PC端软件",
+        "/mobile": "移动端软件",
+        "/web": "Web类软件",
+        "/other": "其他平台软件",
+        "/search": "搜索结果页",
+        "/software/{slug}": "软件详情页",
+        "/software/{slug}/source": "软件源码页",
+        "/developer/{identifier}": "开发者主页",
+        "/tag/{tag}": "标签聚合页",
+        "/legal/terms": "服务条款",
+        "/legal/privacy": "隐私政策",
+        "/legal/license": "许可协议",
+        "/legal/disclaimer": "免责声明",
+        "/legal/dmca": "DMCA侵权通知",
+        "/download/file/{versionId}": "文件下载",
+        "/robots.txt": "Robots协议",
+        "/sitemap.xml": "站点地图"
+    }
+}
